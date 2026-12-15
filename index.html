@@ -123,6 +123,9 @@ main{padding:0 clamp(14px,4vw,48px) 72px;max-width:1180px;margin:0 auto}
 .tag{font-size:11.5px;letter-spacing:.05em;color:var(--ink-2);border:1px solid var(--rule);background:var(--paper-3);padding:3px 9px;border-radius:2px}
 .tag.cin{border-color:var(--cin);color:var(--cin)}
 .gist{margin:18px 0 0;padding:14px 16px;background:var(--paper-3);border:1px solid var(--rule);font-size:14px;color:var(--ink-2);line-height:1.95}
+.yinone{margin:16px 0 0;padding:12px 15px;border:1px dashed var(--rule);background:transparent;font-size:13.5px;color:var(--ink-3);line-height:1.95}
+.yinone a{color:var(--cin);border-bottom:1px solid rgba(150,40,40,.28)}
+.yinone b{color:var(--ink-2);font-weight:500}
 .gist b{color:var(--ink);font-weight:700}
 
 .toc-inline{margin:22px 0 4px;display:flex;flex-wrap:wrap;gap:8px}
@@ -417,6 +420,7 @@ function viewJing(id, anchor){
   }).join('');
   const toc = t.sections.filter(s=>s.t).length > 1
     ? `<div class="toc-inline">${t.sections.map((s,i)=> s.t?`<a href="#/jing/${id}/s${i}">${esc(SEC_T(s))}</a>`:'').join('')}</div>` : '';
+  const hasYi = t.sections.some(s => s.r && s.r.length);
   const idx = DATA.texts.findIndex(x=>x.id===id);
   const prev = DATA.texts[idx-1], next = DATA.texts[idx+1];
   const notes = (t.site_notes && t.site_notes.length)
@@ -438,6 +442,7 @@ function viewJing(id, anchor){
       ${t.meta_line ? `<div class="gist" style="background:transparent;border-style:dashed"><b>底本著录　</b>${esc(t.meta_line)}</div>` : ''}
     </div>
     ${toc}
+    ${(YI && !hasYi) ? `<div class="yinone"><b>本篇尚无白话。</b>「译」现只备四篇短经：<a href="#/jing/liaoxinjing">太上老君说了心经</a>、<a href="#/jing/neiriyong">太上老君著日用妙经</a>、<a href="#/jing/taixi">胎息经注</a>、<a href="#/jing/baizibei">吕祖先天百字碑</a>。点篇名直达。</div>` : ''}
     <div class="text">${secs}</div>
     ${t.tail ? `<div class="tails">${esc(t.tail)}</div>` : ''}
     ${notes}
