@@ -414,9 +414,15 @@ $('#themeBtn').onclick = () => applyTheme(document.documentElement.dataset.theme
 $('#fsBtn').onclick = () => applyFs((store.get('fs',1)+1) % FS.length);
 $('#toTop').onclick = () => window.scrollTo({top:0, behavior:'smooth'});
 
-/* ---------- 阅读进度线 ---------- */
-let READING = false;
+/* ---------- 阅读进度线与上次阅读位置 ---------- */
+let READING = false, curId = null, RESTORING = false, savePosTimer = 0;
 const readbar = $('#readbar'), readbarFill = readbar.firstElementChild;
+function scrollInstant(y){
+  const root = document.documentElement, prev = root.style.scrollBehavior;
+  root.style.scrollBehavior = 'auto';
+  window.scrollTo({top: Math.max(0, Math.round(y)), left: 0, behavior: 'instant'});
+  root.style.scrollBehavior = prev;
+}
 function paintRead(){
   if (!READING){ readbar.classList.remove('on'); readbarFill.style.width = '0%'; return; }
   const doc = document.documentElement;
@@ -425,8 +431,31 @@ function paintRead(){
   readbarFill.style.width = (pct * 100).toFixed(2) + '%';
   readbar.classList.add('on');
 }
-addEventListener('scroll', () => { $('#toTop').classList.toggle('on', scrollY > 600); paintRead(); }, {passive:true});
+function currentPos(){
+  if (!curId) return null;
+  const y = Math.max(0, Math.round(window.scrollY || document.documentElement.scrollTop || 0));
+  let sec = null, off = 0;
+  for (const h of app.querySelectorAll('h2[id^="s"]')){
+    const top = h.getBoundingClientRect().top;
+    if (top <= 80){ sec = h.id; off = Math.round(-top); }
+    else break;
+  }
+  return {id: curId, y, sec, off, at: Date.now()};
+}
+function savePosNow(){
+  if (!READING || !curId || RESTORING) return;
+  const p = currentPos();
+  if (p) store.set('lastPos', p);
+}
+function queueSavePos(){
+  if (!READING || !curId || RESTORING) return;
+  clearTimeout(savePosTimer);
+  savePosTimer = setTimeout(savePosNow, 120);
+}
+addEventListener('scroll', () => { $('#toTop').classList.toggle('on', scrollY > 600); paintRead(); queueSavePos(); }, {passive:true});
 addEventListener('resize', paintRead);
+addEventListener('pagehide', savePosNow);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') savePosNow(); });
 if ('ResizeObserver' in window) new ResizeObserver(() => { if (READING) paintRead(); }).observe(app);
 
 /* ---------- 开屏 ---------- */
@@ -453,6 +482,8 @@ function placeholders(after){
 function viewHome(){
   const total = DATA.texts.reduce((a,t)=>a+t.chars,0);
   const last = store.get('last', null);
+  const lastPos = store.get('lastPos', null);
+  const canResume = !!(last && lastPos && lastPos.id === last && (lastPos.y > 20 || lastPos.sec));
   let lastJuan = '';
   const rows = DATA.catalog.map(t => {
     const jt = t.juan==='附' ? '附篇' : t.juan+'卷';
@@ -488,7 +519,7 @@ function viewHome(){
         <div class="stat"><b>1</b><span>文 件 · 离 线 可 用</span></div>
       </div>
     </div>
-    ${last ? `<div class="resume">上次读到 <a href="#/jing/${last}">《${esc(byId(last).title)}》</a>，可接着看。</div>` : ''}
+    ${last ? `<div class="resume">上次读到 <a href="#/jing/${last}${canResume?'/resume':''}">《${esc(byId(last).title)}》</a>，${canResume?'点此接着上次的位置读':'可接着看'}。</div>` : ''}
     <div class="jumpbar">
       <span class="hint">速取</span>
       <a class="chip" href="#/search">全文检索</a>
@@ -563,8 +594,28 @@ function viewJing(id, anchor){
       ${next?`<a class="next" href="#/jing/${next.id}"><span>下一 篇</span>${esc(next.title)}</a>`:'<span></span>'}
     </nav>
   </section>`;
-  if (anchor){ const el = document.getElementById(anchor); if (el) el.scrollIntoView(); }
-  else window.scrollTo({top:0});
+  if (anchor === 'resume'){
+    const saved = store.get('lastPos', null);
+    const p = (saved && saved.id === id) ? saved : null;
+    requestAnimationFrame(() => {
+      let target = 0;
+      if (p){
+        if (p.sec){
+          const h = document.getElementById(p.sec);
+          if (h) target = h.getBoundingClientRect().top + window.scrollY + (p.off || 0);
+        }
+        if (!target && p.y) target = p.y;
+      }
+      const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      scrollInstant(Math.min(max, Math.max(0, target)));
+      paintRead();
+      requestAnimationFrame(() => {
+        paintRead();
+        requestAnimationFrame(() => { if (READING && curId === id){ RESTORING = false; queueSavePos(); } });
+      });
+    });
+  } else if (anchor){ const el = document.getElementById(anchor); if (el) el.scrollIntoView(); }
+  else scrollInstant(0);
 }
 
 /* ---------- 视图：检索 ---------- */
@@ -809,10 +860,13 @@ function viewViz(){
 
 /* ---------- 路由 ---------- */
 function route(){
+  savePosNow();
   const h = location.hash.replace(/^#/, '') || '/';
   const parts = h.split('/').filter(Boolean);
   document.querySelectorAll('#nav a').forEach(a => a.removeAttribute('aria-current'));
   READING = parts[0] === 'jing' && !!parts[1];
+  curId = READING ? parts[1] : null;
+  RESTORING = READING && parts[2] === 'resume';
   if (parts[0] === 'jing' && parts[1]){
     viewJing(parts[1], parts[2]);
     const idx = DATA.texts.findIndex(x=>x.id===parts[1]);
