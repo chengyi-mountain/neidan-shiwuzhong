@@ -228,14 +228,70 @@ main{padding:0 clamp(14px,4vw,48px) 72px;max-width:1180px;margin:0 auto}
 .toTop.on{opacity:1;pointer-events:auto}
 .toTop:hover{color:var(--cin);border-color:var(--cin)}
 
+
+/* ===== 图谱 ===== */
+.viz{padding:26px 0 0;max-width:960px}
+.viz .crumbs{font-size:12.5px;color:var(--ink-3)}
+.viz h1{font-size:clamp(26px,4vw,38px);margin:14px 0 8px;font-weight:900;letter-spacing:.05em}
+.viz h1 em{font-style:normal;color:var(--cin)}
+.viz-intro{margin:0;color:var(--ink-2);font-size:14.5px;line-height:2;max-width:60ch}
+.viz-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 0}
+.vz-stat{border:1px solid var(--rule);background:var(--paper-3);padding:8px 14px;font-size:12px;color:var(--ink-3);letter-spacing:.06em}
+.vz-stat b{display:block;font-size:20px;color:var(--ink);letter-spacing:0;line-height:1.4;font-variant-numeric:tabular-nums}
+.viz-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 8px}
+.viz-tab{padding:7px 15px;border:1px solid var(--rule);border-radius:999px;font-size:13px;color:var(--ink-2);background:var(--paper-3);transition:background .15s,color .15s,border-color .15s}
+.viz-tab:hover{border-color:var(--cin);color:var(--cin)}
+.viz-tab.on{background:var(--cin);border-color:var(--cin);color:#F3ECDC}
+.viz-desc{font-size:12.5px;color:var(--ink-3);line-height:1.9;margin:0 0 12px;letter-spacing:.03em}
+.viz-stage{max-width:640px;background:var(--paper-3);border:1px solid var(--rule);border-radius:3px;padding:6px}
+.viz-stage svg{display:block;width:100%;height:auto}
+.vx-node{cursor:pointer;outline:none}
+.vx-node circle{transition:opacity .15s ease}
+.vx-node:hover circle,.vx-node:focus circle{opacity:.78}
+.vx-node.sel circle{stroke:var(--ink);stroke-width:2}
+.vx-orbit{fill:none;stroke:var(--rule);stroke-width:1;stroke-dasharray:2 5}
+.vx-center{font-family:var(--sans);font-size:13px;font-weight:700;fill:var(--ink);letter-spacing:.14em}
+.vx-axis{font-family:var(--sans);font-size:9px;fill:var(--ink-3)}
+.vx-title{font-family:var(--sans);font-size:11px;font-weight:700;fill:var(--ink)}
+.vx-bar{cursor:pointer}
+.vx-bar:hover{opacity:.78}
+.vx-bar.sel{stroke:var(--ink);stroke-width:1.8}
+.viz-legend{display:flex;gap:16px;align-items:center;margin:10px 0 0;font-size:12px;color:var(--ink-3)}
+.viz-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+.viz-info{max-width:640px;margin-top:14px;padding:14px 16px;border:1px solid var(--rule);border-left:3px solid var(--cin);background:var(--paper-3)}
+.vi-top{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--ink-3);letter-spacing:.12em}
+.vi-top b{color:var(--cin);font-weight:700}
+.viz-info h3{margin:8px 0 4px;font-size:18px;letter-spacing:.04em;color:var(--ink)}
+.vi-meta{margin:0 0 8px;font-size:12.5px;color:var(--ink-3);line-height:1.8}
+.vi-gist{margin:0 0 12px;font-size:13.5px;color:var(--ink-2);line-height:1.9}
+.vi-link{display:inline-block;font-size:13px;color:var(--cin);border-bottom:1px solid rgba(156,59,46,.35);padding-bottom:1px}
+.viz-dyns{max-width:640px;display:grid;gap:10px}
+.vx-drow{display:grid;grid-template-columns:74px 1fr;gap:10px;align-items:start;border:1px solid var(--rule);background:var(--paper-3);padding:10px 12px}
+.vx-dname b{display:block;font-size:20px;color:var(--cin);line-height:1.2}
+.vx-dname span{display:block;font-size:11px;color:var(--ink-3);margin-top:3px}
+.vx-dchips{display:flex;flex-wrap:wrap;gap:6px}
+.vx-chip{display:inline-flex;align-items:baseline;gap:5px;border:1px solid var(--rule);border-radius:2px;padding:3px 7px;font-size:12px;line-height:1.6;color:var(--ink-2);background:var(--paper)}
+.vx-chip:hover{border-color:var(--cin);color:var(--cin)}
+.vx-chip.up{border-left:2px solid var(--cin)}
+.vx-chip.down{border-left:2px solid var(--gold)}
+.vx-chip span{font-size:10px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+@media (max-width:720px){
+  .viz{padding-top:18px}
+  .viz-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vx-drow{grid-template-columns:56px 1fr;padding:9px 10px}
+}
+@media (max-width:430px){
+  .brand-name{display:none}
+}
+
 /* 开屏 */
 #intro{position:fixed;inset:0;z-index:200;background:var(--paper);display:grid;place-items:center;transition:opacity .5s ease}
 #intro.out{opacity:0;pointer-events:none}
 #intro .in-seal{width:64px;height:64px;background:var(--cin);color:#F3ECDC;display:grid;place-items:center;
   font-size:17px;font-weight:700;writing-mode:vertical-rl;letter-spacing:.08em;box-shadow:inset 0 0 0 3px rgba(243,236,220,.4);
-  animation:sealIn .9s cubic-bezier(.2,.8,.2,1) both}
-#intro .in-t{margin-top:18px;font-size:12px;letter-spacing:.5em;color:var(--ink-3);text-align:center;animation:fadeIn 1.2s ease .3s both}
-@keyframes sealIn{from{opacity:0;transform:scale(.86) rotate(-4deg)}to{opacity:1;transform:none}}
+  animation:sealIn .75s cubic-bezier(.2,.8,.2,1) both}
+#intro .in-t{margin-top:18px;font-size:12px;letter-spacing:.5em;color:var(--ink-3);text-align:center;animation:fadeIn 1s ease .22s both}
+@keyframes sealIn{0%{opacity:0;transform:scale(.84)}70%{opacity:1;transform:scale(1.025)}100%{opacity:1;transform:scale(1)}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 
 @media (max-width:720px){
@@ -281,6 +337,7 @@ main{padding:0 clamp(14px,4vw,48px) 72px;max-width:1180px;margin:0 auto}
   <nav class="nav" id="nav">
     <a href="#/" data-nav="home">目录</a>
     <a href="#/search" data-nav="search">检索</a>
+    <a href="#/atlas" data-nav="atlas">图谱</a>
     <a href="#/about" data-nav="about">凡例</a>
     <span class="icons">
       <button class="ic" id="yiBtn" title="显示逐段白话译文" aria-label="译文">译</button>
@@ -355,7 +412,7 @@ addEventListener('scroll', () => $('#toTop').classList.toggle('on', scrollY > 60
 (function(){
   const el = $('#intro');
   if (sessionStorage.getItem('nd15.intro') === '1'){ el.remove(); return; }
-  setTimeout(()=>{ el.classList.add('out'); sessionStorage.setItem('nd15.intro','1'); setTimeout(()=>el.remove(), 600); }, 900);
+  setTimeout(()=>{ el.classList.add('out'); sessionStorage.setItem('nd15.intro','1'); setTimeout(()=>el.remove(), 600); }, 820);
 })();
 
 /* ---------- 主题切换后重绘不需要，纯 CSS 变量 ---------- */
@@ -412,6 +469,7 @@ function viewHome(){
     <div class="jumpbar">
       <span class="hint">速取</span>
       <a class="chip" href="#/search">全文检索</a>
+      <a class="chip" href="#/atlas">丹道图谱</a>
       <a class="chip" href="#/jing/liaoxinjing">最短一篇·了心经</a>
       <a class="chip" href="#/jing/baizibei">百字碑</a>
       <a class="chip" href="#/jing/jinhua">金华宗旨</a>
@@ -599,6 +657,126 @@ function viewAbout(){
   </section>`;
 }
 
+
+/* ---------- 图谱：卷次星图 / 篇幅山峦 / 朝代流变 ---------- */
+function viewViz(){
+  const T = DATA.texts.map((t,i)=>({...t, juan:t.juan||'上', idx:i, chars:t.chars||0}));
+  const UP = T.filter(t=>t.juan==='上'), DOWN = T.filter(t=>t.juan==='下');
+  const TOTAL = T.reduce((a,t)=>a+t.chars,0);
+  const DYN_ORDER = ['唐','宋','金','金元','元','明','清','待考'];
+  const dynOf = t => {
+    const a = t.author || '';
+    if (/金末元初/.test(a)) return '金元';
+    if (/约出唐代|应出唐代|疑唐人/.test(a)) return '唐';
+    if (/似出唐宋|撰人不详|八洞仙祖/.test(a)) return '待考';
+    for (const d of ['唐','宋','金','元','明','清']) if (a.includes(d)) return d;
+    return '待考';
+  };
+  const leadAuthor = t => {
+    const raw = t.author || '';
+    if (/撰人不详|佚名/.test(raw)) return '佚名';
+    if (/八洞仙祖/.test(raw)) return '八洞仙祖';
+    let a = raw.replace(/^原题\s*/,'').replace(/^题\s*/,'').replace(/^五祖/,'');
+    a = a.replace(/（[^）]*）/g,'').replace(/\([^)]*\)/g,'');
+    a = a.split(/[；;·]/)[0].split(/[，,]/)[0].trim();
+    a = a.replace(/^(金末元初|唐|宋|金|元|明|清)\s*/,'').replace(/^仙人/,'');
+    a = a.replace(/(撰并注|撰|注|述|传|授|合注|图注|原文|录|辑)$/,'').trim();
+    return a.replace(/真人$/,'') || '佚名';
+  };
+  const MODES = {
+    orbit: {label:'卷次星图', desc:'以《炁体源流》篇第为序：内环上卷十八种，外环下卷二十一种；圆点大小按篇幅，点按查看并进入原篇。'},
+    bars:  {label:'篇幅山峦', desc:'三十九篇按原书次序排列，柱高按字数开方缩放；上卷与下卷分段显示，可直观看长短轻重。'},
+    dyn:   {label:'朝代流变', desc:'按撰／注者朝代归并：唐、宋、金、元、明、清六段，另有待考。点篇名进入原篇。'}
+  };
+  let mode = store.get('vizMode','orbit');
+  if (!MODES[mode]) mode='orbit';
+  let sel = T[0];
+  const R = Math.sqrt(41536);
+  app.innerHTML = `
+  <section class="view viz">
+    <div class="crumbs"><a href="#/">目录</a><span>／</span><span>图谱</span></div>
+    <h1>丹道<em>图谱</em></h1>
+    <p class="viz-intro">把《炁体源流》三十九篇当成一张可逛的地图：看卷次如何环绕、篇幅如何起伏、朝代如何流变。点选任一节点、柱或篇名，即可进入原篇。</p>
+    <div class="viz-stats">
+      <div class="vz-stat"><b>${T.length}</b>篇目</div>
+      <div class="vz-stat"><b>${(TOTAL/10000).toFixed(2)}万</b>字</div>
+      <div class="vz-stat"><b>${UP.length} / ${DOWN.length}</b>上卷 / 下卷</div>
+      <div class="vz-stat"><b>${new Set(T.map(leadAuthor)).size}</b>位撰注者</div>
+    </div>
+    <div class="viz-tabs" role="tablist">${Object.keys(MODES).map(k=>`<button class="viz-tab${k===mode?' on':''}" data-mode="${k}" role="tab">${MODES[k].label}</button>`).join('')}</div>
+    <p class="viz-desc" id="vizDesc"></p>
+    <div class="viz-stage" id="vizStage"></div>
+    <div class="viz-info" id="vizInfo"></div>
+  </section>`;
+  const stage = $('#vizStage'), info = $('#vizInfo'), desc = $('#vizDesc');
+  const paintInfo = t => {
+    info.innerHTML = `<div class="vi-top"><span><b>${t.juan}卷 · 第${String(t.no).padStart(2,'0')}篇</b></span><span>${t.chars.toLocaleString()} 字</span></div>
+      <h3>${esc(t.title)}</h3>
+      <p class="vi-meta">${esc(t.author)}${t.canon_short?' · '+esc(t.canon_short):''}</p>
+      <p class="vi-gist">${esc(t.gist||'')}</p>
+      <a class="vi-link" href="#/jing/${t.id}">进入原篇 →</a>`;
+  };
+  const pick = id => {
+    sel = T.find(t=>t.id===id) || sel;
+    stage.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));
+    const el = stage.querySelector(`[data-id="${id}"]`); if (el) el.classList.add('sel');
+    paintInfo(sel);
+  };
+  const drawOrbit = () => {
+    const W=420,H=420,cx=210,cy=196;
+    let out = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="卷次星图"><circle class="vx-orbit" cx="${cx}" cy="${cy}" r="166"/><circle class="vx-orbit" cx="${cx}" cy="${cy}" r="108"/>`;
+    const ring = (arr,r0,fill,offset) => arr.forEach((t,i)=>{
+      const a = -Math.PI/2 + offset + i*2*Math.PI/arr.length;
+      const x = cx + r0*Math.cos(a), y = cy + r0*Math.sin(a);
+      const r = 4 + Math.sqrt(t.chars)/22;
+      out += `<g class="vx-node${t.id===sel.id?' sel':''}" data-id="${t.id}" tabindex="0" role="button" aria-label="${esc(t.title)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${Math.min(14,r).toFixed(1)}" fill="${fill}" stroke="var(--paper)" stroke-width="1.3"/></g>`;
+    });
+    ring(UP,166,'var(--cin)',0);
+    ring(DOWN,108,'var(--gold)',Math.PI/21);
+    out += `<text x="${cx}" y="${cy-4}" text-anchor="middle" class="vx-center">炁体源流</text><text x="${cx}" y="${cy+14}" text-anchor="middle" class="vx-axis">上卷 ${UP.length} · 下卷 ${DOWN.length}</text>`;
+    out += `<text x="${cx}" y="404" text-anchor="middle" class="vx-title">${esc(sel.title)}</text>`;
+    out += `</svg><div class="viz-legend"><span><i style="background:var(--cin)"></i>上卷十八种</span><span><i style="background:var(--gold)"></i>下卷二十一种</span><span>圆点越大，篇幅越长</span></div>`;
+    stage.innerHTML = out;
+  };
+  const drawBars = () => {
+    const W=420,H=344,left=30,right=406;
+    let out = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="篇幅山峦">`;
+    const band = (arr,yBase,maxH,label,fill) => {
+      out += `<text x="${left}" y="${yBase-maxH-12}" class="vx-title">${label} · ${arr.length} 种</text>`;
+      out += `<line x1="${left}" y1="${yBase}" x2="${right}" y2="${yBase}" stroke="var(--rule)" stroke-width="1"/>`;
+      const step = (right-left)/arr.length, bw = Math.max(4,step-3.2);
+      arr.forEach((t,i)=>{
+        const x = left + i*step + (step-bw)/2;
+        const h = 7 + Math.sqrt(t.chars)/R*(maxH-7);
+        out += `<rect class="vx-bar${t.id===sel.id?' sel':''}" data-id="${t.id}" x="${x.toFixed(1)}" y="${(yBase-h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="1.4" fill="${fill}"><title>${esc(t.title)} · ${t.chars.toLocaleString()}字</title></rect>`;
+      });
+    };
+    band(UP,168,122,'上卷','var(--cin)');
+    band(DOWN,330,122,'下卷','var(--gold)');
+    out += `<text x="${left}" y="${H-4}" class="vx-axis">按原书篇第排列 · 柱高按字数开方缩放</text>`;
+    out += `</svg>`;
+    stage.innerHTML = out;
+  };
+  const drawDyn = () => {
+    const groups = {}; DYN_ORDER.forEach(d=>groups[d]=[]);
+    T.forEach(t=>groups[dynOf(t)].push(t));
+    stage.innerHTML = `<div class="viz-dyns">${DYN_ORDER.filter(d=>groups[d].length).map(d=>{
+      const arr=groups[d], sum=arr.reduce((a,t)=>a+t.chars,0);
+      return `<div class="vx-drow"><div class="vx-dname"><b>${d}</b><span>${arr.length} 篇 · ${(sum/10000).toFixed(2)} 万字</span></div><div class="vx-dchips">${arr.map(t=>`<a class="vx-chip ${t.juan==='上'?'up':'down'}" href="#/jing/${t.id}" title="${esc(t.gist||'')}">${esc(t.title)}<span>${t.chars.toLocaleString()}</span></a>`).join('')}</div></div>`;
+    }).join('')}</div>`;
+  };
+  const draw = () => {
+    document.querySelectorAll('.viz-tab').forEach(b=>b.classList.toggle('on', b.dataset.mode===mode));
+    desc.textContent = MODES[mode].desc;
+    if (mode==='orbit') drawOrbit(); else if (mode==='bars') drawBars(); else drawDyn();
+    if (mode!=='dyn') paintInfo(sel);
+  };
+  document.querySelectorAll('.viz-tab').forEach(b=>b.onclick=()=>{ mode=b.dataset.mode; store.set('vizMode',mode); draw(); });
+  stage.addEventListener('click', e=>{ const el=e.target.closest('[data-id]'); if(el) pick(el.dataset.id); });
+  stage.addEventListener('keydown', e=>{ if((e.key==='Enter'||e.key===' ') && e.target.matches('.vx-node')){ e.preventDefault(); pick(e.target.dataset.id); } });
+  draw();
+}
+
 /* ---------- 路由 ---------- */
 function route(){
   const h = location.hash.replace(/^#/, '') || '/';
@@ -610,6 +788,8 @@ function route(){
     const b = `第${idx+1}种`; void b;
   } else if (parts[0] === 'search'){
     viewSearch(); $('#nav a[data-nav=search]').setAttribute('aria-current','page');
+  } else if (parts[0] === 'atlas'){
+    viewViz(); $('#nav a[data-nav=atlas]').setAttribute('aria-current','page');
   } else if (parts[0] === 'about'){
     viewAbout(); $('#nav a[data-nav=about]').setAttribute('aria-current','page');
   } else {
