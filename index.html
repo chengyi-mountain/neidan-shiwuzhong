@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>内丹典籍 · 依《炁体源流》上下卷篇第</title>
-<meta name="description" content="道教内丹典籍二十四篇原文全录，篇第依《炁体源流》上下卷：上卷了心经至清静经图注二十四品，下卷悟真篇序、内三要外三要、谷神不死论、太上修真玄章、悟玄篇、张三丰丹诀与道情、慧命经。逐篇标注底本出处。">
+<meta name="description" content="道教内丹典籍三十篇原文全录，篇第依《炁体源流》上下卷：上卷了心经至清静经图注二十四品，下卷悟真篇序、悟真篇杂咏、丹基归一论、钩锁连环经、谷神不死论、金丹药物直指图、内丹三要、太上修真玄章、悟玄篇、张三丰丹诀与道情、慧命经。逐篇标注底本出处。">
 <meta name="theme-color" content="#E7E3D6">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%239C3B2E'/%3E%3Crect x='6.5' y='6.5' width='51' height='51' fill='none' stroke='%23F3ECDC' stroke-width='3'/%3E%3Cpath d='M20 44V20h6l6 12 6-12h6v24h-5V30l-5 10h-4l-5-10v14z' fill='%23F3ECDC'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;700;900&display=swap">
@@ -180,7 +180,9 @@ main{padding:0 clamp(14px,4vw,48px) 72px;max-width:1180px;margin:0 auto}
 }
 .search-box input::placeholder{color:var(--ink-3)}
 .search-box input::-webkit-search-cancel-button{display:none}
-.search-box .k{font-size:12px;color:var(--ink-3);letter-spacing:.1em}
+.search-box .clr{display:none;font-size:18px;line-height:1;color:var(--ink-3);padding:2px 6px}
+.search-box .clr.on{display:block}
+.search-box .clr:hover{color:var(--cin)}
 .tips{margin:14px 0 0;font-size:13px;color:var(--ink-3);line-height:1.9}
 .hits{margin-top:22px}
 .hit{padding:16px 2px;border-bottom:1px solid var(--rule);cursor:pointer}
@@ -228,6 +230,14 @@ main{padding:0 clamp(14px,4vw,48px) 72px;max-width:1180px;margin:0 auto}
 
 @media (max-width:720px){
   .brand-sub{display:none}
+  .topbar{gap:8px;padding-left:14px;padding-right:14px}
+  .brand{gap:8px}
+  .nav{gap:4px;flex-wrap:nowrap}
+  .nav a{font-size:13px;padding:4px 1px}
+  .icons{gap:4px;margin-left:2px;padding-left:6px}
+  .ic{width:30px;height:30px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px}
+  .stat b{font-size:24px}
   .row{grid-template-columns:auto 1fr;padding:16px 2px 14px}
   .row .len{grid-column:2;text-align:left;font-size:11.5px}
   .row .len b{display:inline;font-size:12px;margin-right:6px}
@@ -236,6 +246,11 @@ main{padding:0 clamp(14px,4vw,48px) 72px;max-width:1180px;margin:0 auto}
   .pager a{max-width:100%}
   .pager .next{text-align:left;margin-left:0}
 }
+@media (max-width:380px){
+  .topbar{padding-left:10px;padding-right:10px}
+  .brand{gap:6px}
+  .ic{width:28px;height:28px}
+}
 @media print{
   .topbar,.toTop,.pager,.toc-inline,#intro{display:none!important}
   body{background:#fff;font-size:11.5pt}
@@ -243,7 +258,7 @@ main{padding:0 clamp(14px,4vw,48px) 72px;max-width:1180px;margin:0 auto}
 </style>
 </head>
 <body>
-<div id="intro"><div><div class="in-seal">内丹</div><div class="in-t">上下卷 · 廿四篇</div></div></div>
+<div id="intro"><div><div class="in-seal">内丹</div><div class="in-t">上下卷 · 三十篇</div></div></div>
 
 <header class="topbar">
   <div class="brand">
@@ -258,10 +273,10 @@ main{padding:0 clamp(14px,4vw,48px) 72px;max-width:1180px;margin:0 auto}
     <a href="#/search" data-nav="search">检索</a>
     <a href="#/about" data-nav="about">凡例</a>
     <span class="icons">
-      <button class="ic" id="yiBtn" title="显示白话大意" aria-label="译文">译</button>
-      <button class="ic" id="simpBtn" title="繁体原文 / 简体对照" aria-label="繁简切换">简</button>
+      <button class="ic" id="yiBtn" title="显示逐段白话译文" aria-label="译文">译</button>
+      <button class="ic" id="simpBtn" title="简体阅读层 / 底本原字形" aria-label="繁简切换">简</button>
       <button class="ic" id="fsBtn" title="调整字号" aria-label="调整字号">字</button>
-      <button class="ic" id="themeBtn" title="明暗切换" aria-label="明暗切换">◐</button>
+      <button class="ic" id="themeBtn" title="明暗切换" aria-label="明暗切换"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
     </span>
   </nav>
 </header>
@@ -304,6 +319,7 @@ function paintSimp(){
   SIMPBTN.title = SIMP ? '现为简体阅读层，点击看原字形' : '现为原字形，点击转简体';
   SIMPBTN.style.color = SIMP ? '' : 'var(--cin)';
   SIMPBTN.style.borderColor = SIMP ? '' : 'var(--cin)';
+  SIMPBTN.setAttribute('aria-pressed', SIMP);
 }
 paintSimp();
 
@@ -312,7 +328,8 @@ function paintYi(){
   if (!YIBTN) return;
   YIBTN.style.color = YI ? 'var(--cin)' : '';
   YIBTN.style.borderColor = YI ? 'var(--cin)' : '';
-  YIBTN.title = YI ? '现显示白话大意，点击隐藏' : '显示白话大意（现有少数短篇）';
+  YIBTN.setAttribute('aria-pressed', YI);
+  YIBTN.title = YI ? '现显示白话译文，点击隐藏' : '显示逐段白话译文（三十篇全有）';
 }
 paintYi();
 YIBTN.onclick = () => { YI = !YI; store.set('yi', YI); paintYi(); route(); };
@@ -351,7 +368,7 @@ function viewHome(){
   let lastJuan = '';
   const rows = DATA.catalog.map(t => {
     const head = (t.juan !== lastJuan)
-      ? (lastJuan = t.juan, `<div class="juanbar"><b>${t.juan}卷</b><span>${t.juan==='上'?'道经十六种 · 自太清元道真经注解至坤元真经':'南宗与伍柳八种 · 自悟真篇至慧命经'}</span></div>`)
+      ? (lastJuan = t.juan, `<div class="juanbar"><b>${t.juan}卷</b><span>${t.juan==='上'?'道经十七种 · 自太清元道真经注解至坤元真经':'南宗、伍柳与三丰十三种 · 自悟真篇至慧命经'}</span></div>`)
       : '';
     return head + `
     <article class="row">
@@ -372,10 +389,10 @@ function viewHome(){
   <section class="view">
     <div class="hero">
       <div class="hero-kicker">炁 体 源 流 · 上 下 卷 篇 第</div>
-      <h1>内丹典籍<em>二十四篇</em></h1>
+      <h1>内丹典籍<em>三十篇</em></h1>
       <p>篇第依张至顺（米晶子）辑《炁体源流》上下卷所收为准，自唐之尹愔、崔希范、吕纯阳，历宋元之张果老、李道纯、长筌子、混然子，迄金之重阳、长春、清静散人。以「观心—伏气—采药—温养」为次，下卷续以南宗悟真、伍柳慧命与三丰诸篇。逐篇标注底本与《炁体源流》页码，原文全录，不加删节。</p>
       <div class="stats">
-        <div class="stat"><b>24</b><span>篇</span></div>
+        <div class="stat"><b>${DATA.texts.length}</b><span>篇</span></div>
         <div class="stat"><b>${(total/10000).toFixed(2)}</b><span>万 字</span></div>
         <div class="stat"><b>5</b><span>朝 撰 注</span></div>
         <div class="stat"><b>1</b><span>文 件 · 离 线 可 用</span></div>
@@ -393,7 +410,7 @@ function viewHome(){
     <div class="cat">${rows}</div>
     <div class="foot">
       本站为公版古籍阅读站：篇第依《炁体源流》上下卷，原文取自《正统道藏》《道藏辑要》系统之公开数字化本，逐篇标注底本与部类。
-      文字未作白话改写；另备简体阅读层，可一键切回原字形。<a href="#/about">凡例与校勘说明</a>
+      原文一字不改；另备简体阅读层与逐段白话，顶栏一键切换。<a href="#/about">凡例与校勘说明</a>
     </div>
   </section>`;
 }
@@ -464,7 +481,7 @@ function viewSearch(){
     <div class="search-wrap">
       <div class="search-box">
         <input id="q" type="search" placeholder="输入字词，如「回光」「橐龠」「天心」" autocomplete="off">
-        <span class="k">／</span>
+        <button class="clr" id="qclr" type="button" aria-label="清空检索词">×</button>
       </div>
       <div class="tips" id="tips">按篇检索正文，结果可点击直达该段。仅在本机检索，不上传任何内容。</div>
       <div class="hits" id="hits"></div>
@@ -472,13 +489,15 @@ function viewSearch(){
   </section>`;
   const q = $('#q'), hits = $('#hits'), tips = $('#tips');
   q.focus();
-  let t0 = 0;
+  const clr = $('#qclr');
   q.oninput = () => {
     const v = q.value.trim();
+    clr.classList.toggle('on', !!q.value);
     if (!v){ hits.innerHTML=''; tips.textContent='按篇检索正文，结果可点击直达该段。'; return; }
     const res = [];
     DATA.texts.forEach(t => t.sections.forEach((s,si) => s.p.forEach((p0,pi) => {
-      const p = TXT(s, pi);
+      let p = TXT(s, pi);
+      if (p.indexOf(v) < 0 && p0.indexOf(v) >= 0) p = p0;   // 简繁双轨：任一层命中皆可
       if (p.indexOf(v) >= 0) res.push({t, si, p, s: s.t});
     })));
     tips.textContent = res.length ? `命中 ${res.length} 处，涉及 ${new Set(res.map(r=>r.t.id)).size} 篇。` : '没有找到，换个词试试（如「回光」「橐龠」「胎息」）。';
@@ -492,6 +511,7 @@ function viewSearch(){
       </div>`;
     }).join('') || `<div class="empty">没有找到「${esc(v)}」。</div>`;
   };
+  clr.onclick = () => { q.value=''; q.oninput(); q.focus(); };
   hits.onclick = e => {
     const el = e.target.closest('.hit'); if (!el) return;
     location.hash = `#/jing/${el.dataset.id}/s${el.dataset.si}`;
@@ -508,12 +528,14 @@ function viewAbout(){
     <div class="lead">底 本 · 体 例 · 阙 疑</div>
 
     <h2>一、篇第所依</h2>
-    <p>本站二十四篇，篇目、篇题、分章一依张至顺（米晶子）辑《炁体源流》上下卷（黄中宫道观校订，华龄出版社增订本）所收之次，不依成书年代，亦不依《正统道藏》部类。上卷十六种自太清元道真经注解至清静元君坤元真经，下卷八种自悟真篇至慧命经。凡与通行单行本标目不同者，从《炁体源流》原题，并于篇下注明别题，如「太上老君著日用妙经」即世行之《太上老君内日用妙经》，「金华宗旨」即世行之《太乙金华宗旨》。</p>
-    <p>《炁体源流》上册另收《三乘丹法》（傍门九品、渐法三乘、最上一乘），未获公版底本，暂阙。上册首篇《太清元道真经注解》已收（页2，据识典古籍所载《正统道藏》本过录），惟其前《太清元道真经序》该本无之，仍阙。</p>
+    <p>本站三十篇，篇目、篇题、分章一依张至顺（米晶子）辑《炁体源流》上下卷（黄中宫道观校订，华龄出版社增订本）所收之次，不依成书年代，亦不依《正统道藏》部类。上卷十七种自太清元道真经注解至清静元君坤元真经，下卷十三种自悟真篇至慧命经。凡与通行单行本标目不同者，从《炁体源流》原题，并于篇下注明别题，如「太上老君著日用妙经」即世行之《太上老君内日用妙经》，「金华宗旨」即世行之《太乙金华宗旨》。</p>
+    <p>上册首篇《太清元道真经注解》已收（页2，据识典古籍所载《正统道藏》本过录），惟其前《太清元道真经序》该本无之，仍阙。
+    </p>
+    <p>补录六篇——傍门九品·渐法三乘·最上一乘（《中和集》卷二《试金石》）、悟真篇杂咏五首（《修真十书·悟真篇》卷二十六）、丹基归一论（《修真十书·翠虚篇》）、钩锁连环经（《海琼传道集》）、金丹药物直指图附口诀直指（《先天金丹大道玄奥口诀》）、内丹三要（《陈虚白规中指南》卷下）——均取《正统道藏》公开数字本，各篇文末「原站校注」注明底本与归并依据。补录文字未经增订版逐字对校，与道长所收或有字句出入，请以纸本为准。</p>
 
     <h2>二、底本与页码</h2>
     <p>各篇正文取《正统道藏》《道藏辑要》系统之公开数字化本为底本，逐篇标明部类卷数，有参校本者并出参校；「源流页」一栏为该书上册页码，以便持书对读。底本著录原样保留，不作简化。</p>
-    <p>下卷八种无《炁体源流》页码可标（下册影印本未获），底本另出：《悟真篇序》取《悟真篇》序文，《内三要》《外三要》《谷神不死论》取《指玄篇》，《太上修真玄章》《悟玄篇》《慧命经》各取单行本，《张三丰真人丹诀》《道情三种》取《张三丰先生全集》卷三、卷四。诸本皆中华典藏数字本，候得下册影印，当补页码并重核。</p>
+    <p>下卷篇目原无《炁体源流》页码可标（下册影印本未获），今据增订版下册目录（孔夫子旧书网过录）补入五篇页码：悟真篇杂咏 216、丹基归一论 228、钩锁连环经 231、金丹药物直指图 237、内丹三要 242；其余底本另出：《悟真篇序》取《悟真篇》序文，《内三要》《外三要》《谷神不死论》取《指玄篇》，《太上修真玄章》《悟玄篇》《慧命经》各取单行本，《张三丰真人丹诀》《道情三种》取《张三丰先生全集》卷三、卷四。诸本皆中华典藏、识典古籍数字本，候得下册影印，当补页码并重核。</p>
     <table><thead><tr><th>卷</th><th>序</th><th>篇名</th><th>撰 / 注</th><th>底本出处</th><th>页</th></tr></thead><tbody>${rows}</tbody></table>
 
     <h2>三、繁简双轨（简体为阅读层）</h2>
@@ -542,19 +564,19 @@ function viewAbout(){
       <li>《入药镜》：《炁体源流》本分上篇、中篇。上篇即三字韵语；中篇取《道枢》卷三十七问答体，本站据《道枢》录入，篇首底本讹作「人药镜」，已正。</li>
       <li>《清静经图注》：原书品各有木刻图，本站只存其文；第十五品底本作「圣道品」，《炁体源流》目录作「至道品」，两存之。</li>
       <li>《邱长春祖师语录》《清静元君坤元真经》二种，上册页码待核，暂阙。</li>
-      <li>下卷《炁体源流》所收而本站未录者：丹房宝鉴之图、挨排四象生真土诗、炼铅火候、火记六百篇、沐浴、抱一、七言四韵西江月（此组疑出《青华秘文》，而所得《青华秘文》数字本无此诸节）；丹基归一论、体道章、钩锁连环经、金丹药物直指图、内丹三要、后序；天仙正理直论九章及伍冲虚自序、后跋；无根树道情二十四首（全集本次序紊乱，须待批注本对读）；心悟偈七首、亳州老君碑、太虚循环图（米晶子手稿图说，非道藏旧文）。以上并阙，候影印本续补。</li>
+      <li>《炁体源流》所收而本站仍只列目者五条：丹房宝鉴之图（木刻图版，公版数字本仅存图题与零散名目，文字残脱，不臆补）；体道章（《道德经》注本多名首章为「体道章」，未审所据谁家）；天仙正理直论九章、直论起由与后跋、伍冲虚子自序（公版仅有《天仙正理直论增注》，夹注繁密，未析白文）。下卷另有心悟偈七首、亳州老君碑、太虚循环图（米晶子手稿图说，非道藏旧文）及《无根树道情》全二十四首（本站只收节本）未录。以上并俟影印本或读者所摄书页续补。</li>
       <li>底本数字本正文间夹有站方水印「（百度）」字样（如「静（百度）坐」），已尽行删去；《悟玄篇》末附今人按语一条，亦已删。此外文字未动。</li>
       <li>《悟玄篇》所得数字本起于「坐工口诀」，「形化」「气化」二节阙如，非本站删削。</li>
     </ul>
 
-    <h2>六、白话大意（择篇附译）</h2>
-    <p>顶栏「译」字可开关一层白话大意，现附于四篇：太上老君说了心经、太上老君著日用妙经、胎息经注（含胎息铭）、吕祖先天百字碑。目录中篇名带「译」者即是。</p>
-    <p>此层只为读通文义而作，<strong>逐句直译，不加发挥，亦不引今人新说</strong>；不作校勘依据，不作背诵定本。凡工夫次第、火候斤两，字字关涉，仍以原文及纸本为准。其余篇目卷帙较长，译文未备，不以此概全。</p>
+    <h2>六、白话译文（全篇逐段）</h2>
+    <p>顶栏「译」字可开关逐段白话译文，现三十篇全有：译文与原文逐段一一对应、段数相等，目录中篇名带「译」标记者即是。</p>
+    <p>此层只为读通文义而作，<strong>逐句直译，不加发挥，亦不引今人新说</strong>；不作校勘依据，不作背诵定本。凡工夫次第、火候斤两，字字关涉，仍以原文及纸本为准。</p>
 
     <h2>七、未收之目（目录留位）</h2>
-    <p>目录中另有十六目，依《炁体源流》原书次序留位，标「待补」，只列目、不充文：上卷末傍门九品（下、中、上三品）、渐法三乘、上一乘；下卷丹房宝鉴之图、挨排四象生真土诗、炼铅火候、火记六百篇、沐浴、抱一、丹基归一论、体道章、钩锁连环经、金丹药物直指图、内丹三要、天仙正理直论九章、直论起由与后跋、伍冲虚子自序。</p>
-    <p>所以留位而不补文者：其一，此诸目所出《青华秘文》《天仙正理》诸本，公版数字本或阙此节、或全帙未获，无从过录；其二，若据他书近似之文填塞，字句既非其旧，读者持纸本对读必致错乱，是以宁阙。</p>
-    <p>《炁体源流》书中此诸目多附木刻图（丹房宝鉴之图、金丹药物直指图、慧命经诸图），图尤非文字可代。得影印本或读者所摄书页，当逐目补入，并补下册页码。</p>
+    <p>目录中另有五目，依《炁体源流》原书次序留位，标「待补」，只列目、不充文：丹房宝鉴之图；体道章；天仙正理直论九章、直论起由与后跋、伍冲虚子自序。早先依目录留位者十六目，今十一目已据《正统道藏》公开数字本补入正文（见第一条所列六篇）。</p>
+    <p>所以仍留位而不补文者：丹房宝鉴之图系木刻图版，数字本仅存图题与残目；体道章同名《道德经》注本众多，所据未明；《天仙正理》公版仅存增注本，夹注繁密，硬析白文易致错乱。与其据近似之文填塞，不如宁阙。</p>
+    <p>《炁体源流》书中此诸目多附木刻图（丹房宝鉴之图、金丹药物直指图、慧命经诸图），图非文字可代。得影印本或读者所摄书页，当逐目补入图谱并补下册页码。</p>
 
     <h2>八、技术</h2>
     <p>单文件静态站点，零外部依赖，正文全部内嵌：断网可用，可直接另存、离线翻阅、打印。检索在本机完成，不向任何服务器发送内容。字号与明暗偏好保存在本机浏览器。</p>
