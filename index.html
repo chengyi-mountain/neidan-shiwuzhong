@@ -222,6 +222,7 @@ main{padding:0 clamp(14px,4vw,48px) 72px;max-width:1180px;margin:0 auto}
 
 .foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--rule);font-size:12px;color:var(--ink-3);line-height:1.9}
 .foot a{color:var(--ink-2);border-bottom:1px dotted var(--rule)}
+.page-seal{display:block;width:46px;height:46px;margin:34px auto 0;opacity:.94}
 .toast{
   position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);opacity:0;pointer-events:none;
   background:var(--ink);color:var(--paper-3);font-size:13px;padding:9px 16px;border-radius:2px;z-index:99;
@@ -294,7 +295,8 @@ main{padding:0 clamp(14px,4vw,48px) 72px;max-width:1180px;margin:0 auto}
 #intro{position:fixed;inset:0;z-index:200;background:var(--paper);display:grid;place-items:center;transition:opacity .5s ease}
 #intro.out{opacity:0;pointer-events:none}
 #intro>div{display:flex;flex-direction:column;align-items:center}
-#intro .in-seal{display:block;width:68px;height:68px;
+#intro .in-seal{width:64px;height:64px;background:var(--cin);color:#F3ECDC;display:grid;place-items:center;
+  font-size:17px;font-weight:700;writing-mode:vertical-rl;letter-spacing:.08em;box-shadow:inset 0 0 0 3px rgba(243,236,220,.4);
   animation:sealIn .75s cubic-bezier(.2,.8,.2,1) both}
 #intro .in-t{margin-top:18px;padding-left:.25em;font-size:12px;line-height:2;letter-spacing:.5em;color:var(--ink-3);text-align:center;animation:fadeIn 1s ease .22s both}
 @keyframes sealIn{0%{opacity:0;transform:scale(.84)}70%{opacity:1;transform:scale(1.025)}100%{opacity:1;transform:scale(1)}}
@@ -330,12 +332,7 @@ main{padding:0 clamp(14px,4vw,48px) 72px;max-width:1180px;margin:0 auto}
 </style>
 </head>
 <body>
-<div id="intro"><div><svg class="in-seal" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="澄一印">
-  <rect width="200" height="200" rx="4" fill="#A33A2B"/>
-  <rect x="9.5" y="9.5" width="181" height="181" fill="none" stroke="#F2EBDA" stroke-width="3" opacity="0.92"/>
-  <text x="100" y="106" text-anchor="middle" fill="#F2EBDA" font-family="Songti SC, SimSun, STSong, Noto Serif SC, serif" font-weight="700" font-size="88" letter-spacing="2">澄</text>
-  <rect x="58" y="142" width="84" height="15" rx="2" fill="#F2EBDA"/>
-</svg><div class="in-t">上下卷 · 三十九篇<br>另附《太上感应篇》</div></div></div>
+<div id="intro"><div><div class="in-seal">内丹</div><div class="in-t">上下卷 · 三十九篇<br>另附《太上感应篇》</div></div></div>
 <div id="readbar" aria-hidden="true"><i></i></div>
 
 <header class="topbar">
@@ -383,6 +380,14 @@ const YITXT = (sec, j) => (YI && sec.r && sec.r[j]) ? `<div class="yi">${esc(sec
 let SIMP = store.get('simp', true);
 const TXT = (sec, i) => (SIMP && sec.q ? sec.q[i] : sec.p[i]);
 const SEC_T = (sec) => (SIMP && sec.ts) ? sec.ts : (sec.t || '');
+
+/* ---------- 页末落款：澄一印 ---------- */
+const SEAL_HTML = `<svg class="page-seal" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="澄一印">
+  <rect width="200" height="200" rx="4" fill="#A33A2B"/>
+  <rect x="9.5" y="9.5" width="181" height="181" fill="none" stroke="#F2EBDA" stroke-width="3" opacity="0.92"/>
+  <text x="100" y="106" text-anchor="middle" fill="#F2EBDA" font-family="Songti SC, SimSun, STSong, Noto Serif SC, serif" font-weight="700" font-size="88" letter-spacing="2">澄</text>
+  <rect x="58" y="142" width="84" height="15" rx="2" fill="#F2EBDA"/>
+</svg>`;
 
 /* ---------- 主题 / 字号 ---------- */
 const FS = ['16px','17px','18.5px','20px','22px'];
@@ -540,6 +545,7 @@ function viewHome(){
       本站为公版古籍阅读站：篇第依《炁体源流》上下卷，并据增订版上下册目录逐篇核对篇题、分节与页码；原文取自《正统道藏》《道藏辑要》系统公开数字本及纸本、书影，逐篇标注底本与部类。
       原文一字不改；另备简体阅读层与逐段白话，顶栏一键切换。<a href="#/about">凡例与校勘说明</a>
     </div>
+    ${SEAL_HTML}
   </section>`;
 }
 
@@ -598,6 +604,7 @@ function viewJing(id, anchor){
       ${prev?`<a href="#/jing/${prev.id}"><span>上一 篇</span>${esc(prev.title)}</a>`:'<span></span>'}
       ${next?`<a class="next" href="#/jing/${next.id}"><span>下一 篇</span>${esc(next.title)}</a>`:'<span></span>'}
     </nav>
+    ${SEAL_HTML}
   </section>`;
   if (anchor === 'resume'){
     const saved = store.get('lastPos', null);
@@ -637,6 +644,7 @@ function viewSearch(){
       <div class="tips" id="tips">按篇检索正文，结果可点击直达该段。仅在本机检索，不上传任何内容。</div>
       <div class="hits" id="hits"></div>
     </div>
+    ${SEAL_HTML}
   </section>`;
   const q = $('#q'), hits = $('#hits'), tips = $('#tips');
   q.focus();
@@ -734,6 +742,7 @@ function viewAbout(){
     <p>单文件静态站点，零外部依赖，正文全部内嵌：断网可用，可直接另存、离线翻阅、打印。检索在本机完成，不向任何服务器发送内容。字号与明暗偏好保存在本机浏览器。</p>
 
     <div class="foot">本站仅供诵读研习，非校勘定本。<a href="#/">返 回 目 录</a></div>
+    ${SEAL_HTML}
   </section>`;
 }
 
@@ -787,6 +796,7 @@ function viewViz(){
     <p class="viz-desc" id="vizDesc"></p>
     <div class="viz-stage" id="vizStage"></div>
     <div class="viz-info" id="vizInfo"></div>
+    ${SEAL_HTML}
   </section>`;
   const stage = $('#vizStage'), info = $('#vizInfo'), desc = $('#vizDesc');
   const paintInfo = t => {
