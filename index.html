@@ -294,8 +294,7 @@ main{padding:0 clamp(14px,4vw,48px) 72px;max-width:1180px;margin:0 auto}
 #intro{position:fixed;inset:0;z-index:200;background:var(--paper);display:grid;place-items:center;transition:opacity .5s ease}
 #intro.out{opacity:0;pointer-events:none}
 #intro>div{display:flex;flex-direction:column;align-items:center}
-#intro .in-seal{width:64px;height:64px;background:var(--cin);color:#F3ECDC;display:grid;place-items:center;
-  font-size:17px;font-weight:700;writing-mode:vertical-rl;letter-spacing:.08em;box-shadow:inset 0 0 0 3px rgba(243,236,220,.4);
+#intro .in-seal{display:block;width:68px;height:68px;
   animation:sealIn .75s cubic-bezier(.2,.8,.2,1) both}
 #intro .in-t{margin-top:18px;padding-left:.25em;font-size:12px;line-height:2;letter-spacing:.5em;color:var(--ink-3);text-align:center;animation:fadeIn 1s ease .22s both}
 @keyframes sealIn{0%{opacity:0;transform:scale(.84)}70%{opacity:1;transform:scale(1.025)}100%{opacity:1;transform:scale(1)}}
@@ -331,7 +330,12 @@ main{padding:0 clamp(14px,4vw,48px) 72px;max-width:1180px;margin:0 auto}
 </style>
 </head>
 <body>
-<div id="intro"><div><div class="in-seal">内丹</div><div class="in-t">上下卷 · 三十九篇<br>另附《太上感应篇》</div></div></div>
+<div id="intro"><div><svg class="in-seal" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="澄一印">
+  <rect width="200" height="200" rx="4" fill="#A33A2B"/>
+  <rect x="9.5" y="9.5" width="181" height="181" fill="none" stroke="#F2EBDA" stroke-width="3" opacity="0.92"/>
+  <text x="100" y="106" text-anchor="middle" fill="#F2EBDA" font-family="Songti SC, SimSun, STSong, Noto Serif SC, serif" font-weight="700" font-size="88" letter-spacing="2">澄</text>
+  <rect x="58" y="142" width="84" height="15" rx="2" fill="#F2EBDA"/>
+</svg><div class="in-t">上下卷 · 三十九篇<br>另附《太上感应篇》</div></div></div>
 <div id="readbar" aria-hidden="true"><i></i></div>
 
 <header class="topbar">
